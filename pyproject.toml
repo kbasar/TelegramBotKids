@@ -1,0 +1,52 @@
+[project]
+name = "ai-kids-agent"
+version = "0.1.0"
+description = "AI content automation pipeline for educational Telegram videos."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv",
+    "requests",
+    "openai",
+    "google-genai",
+    "elevenlabs",
+]
+
+[project.urls]
+"Homepage" = "https://example.com"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ai_kids_bot"]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.1.0",
+    "isort>=5.0.0",
+    "flake8>=6.0.0",
+    "pytest>=8.0.0",
+]
+
+[tool.black]
+line-length = 88
+include = '.*\.pyi?$'
+exclude = '''
+/(
+    \.+
+  | build
+  | dist
+  | __pycache__
+  | tests/data
+)/
+'''
+
+[tool.isort]
+profile = "black"
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
+exclude = [".venv", "__pycache__", "build", "dist"]
